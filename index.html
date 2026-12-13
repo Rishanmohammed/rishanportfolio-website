@@ -160,26 +160,147 @@ section{padding:110px 0;position:relative}
 .scard:hover .sarrow{background:var(--grad);color:#07080c;border-color:transparent;transform:rotate(-45deg)}
 
 /* ---------- PROJECTS ---------- */
-.phead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
-.ftabs{display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--surface);border:1px solid var(--border);flex-wrap:wrap}
-.ftab{padding:9px 18px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:500 .87rem 'Inter';cursor:pointer;transition:.25s}
-.ftab:hover{color:var(--text)}
-.ftab.active{background:var(--grad);color:#07080c;font-weight:600}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.pcard{display:block}
-.pcard.hide{display:none}
-.pimg{position:relative;aspect-ratio:16/11;overflow:hidden;background:linear-gradient(135deg,#131a2e,#1d1640)}
-.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.pcard:hover .pimg img{transform:scale(1.08)}
-.poverlay{position:absolute;inset:0 0 auto 0;aspect-ratio:16/11;display:grid;place-items:center;background:rgba(7,8,12,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s;z-index:2}
-.pcard:hover .poverlay{opacity:1}
-.obtn{padding:12px 24px;border-radius:999px;background:var(--grad);color:#07080c;font-weight:600;font-size:.9rem;transform:translateY(10px);transition:.35s}
-.pcard:hover .obtn{transform:none}
-.pinfo{padding:24px 26px 28px}
-.ptags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.ptag{font-size:.72rem;font-weight:600;letter-spacing:.04em;padding:5px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);color:var(--a1)}
-.pinfo h3{font-size:1.2rem;margin-bottom:8px}
-.pinfo p{color:var(--muted);font-size:.9rem;font-weight:300}
+/* ========================================
+   FEATURED PROJECTS
+======================================== */
+
+#projects .pgrid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+    align-items: stretch;
+}
+
+/* Project Card */
+
+#projects .project-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 30px;
+    min-height: 340px;
+    border-radius: var(--r);
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+#projects .project-card:hover {
+    border-color: var(--a1);
+}
+
+/* Project Number */
+
+#projects .project-number {
+    font-family: monospace;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+/* Project Name */
+
+#projects .project-card h3 {
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--text);
+    margin: 0;
+}
+
+/* Technology Badges */
+
+#projects .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#projects .project-tech span {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--a1);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Project Description */
+
+#projects .project-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+    font-weight: 400;
+    margin: 0;
+    flex-grow: 1;
+}
+
+/* Project Button */
+
+#projects .project-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    margin-top: 8px;
+    background: var(--grad);
+    color: #090b10;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#projects .project-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px -10px var(--a1);
+}
+
+/* Light Theme */
+
+[data-theme="light"] #projects .project-btn {
+    color: #ffffff;
+}
+
+/* Tablet Responsive */
+
+@media (max-width: 1060px) {
+    #projects .pgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 620px) {
+    #projects .pgrid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-top: 32px;
+    }
+
+    #projects .project-card {
+        padding: 24px;
+        min-height: auto;
+    }
+
+    #projects .project-card h3 {
+        font-size: 21px;
+    }
+
+    #projects .project-btn {
+        width: 100%;
+    }
+}
 
 /* ---------- SKILLS ---------- */
 .skgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
@@ -432,70 +553,164 @@ footer{border-top:1px solid var(--border);padding:36px 0;background:var(--surfac
 <!-- PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="phead">
-      <div class="reveal"><div class="stag">My Work</div><h2 class="stitle">Featured <span>Projects</span></h2></div>
-      <div class="ftabs reveal" role="tablist">
-        <button class="ftab active" data-f="all">All</button>
-        <button class="ftab" data-f="web">Web Design</button>
-        <button class="ftab" data-f="ui">UI/UX</button>
-        <button class="ftab" data-f="landing">Landing Pages</button>
-      </div>
+
+    <div class="reveal center">
+      <div class="stag">My Work</div>
+      <h2 class="stitle">Featured <span>Projects</span></h2>
     </div>
+
     <div class="pgrid">
-      <article class="card pcard reveal" data-cat="web">
-        <div class="pimg" data-label="B4 Book Shop"><img src="images/proj_b4books.png" alt="B4 Book Shop" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="poverlay"><a href="#contact" class="obtn">Ask about project ↗</a></div>
-        <div class="pinfo">
-          <div class="ptags"><span class="ptag">Landing Page</span><span class="ptag">Figma</span></div>
-          <h3>B4 BOOKS</h3>
-          <p>A user-friendly online bookstore design that allows customers to browse, search, and purchase books. Focused on readability, organized categories, and a smooth checkout experience.</p>
+
+      <!-- PROJECT 01 -->
+      <article class="card project-card reveal">
+        <span class="project-number">01</span>
+
+        <h3>B4 Books</h3>
+
+        <div class="project-tech">
+          <span>Figma</span>
+          <span>UI/UX Design</span>
         </div>
+
+        <p>
+          A user-friendly online bookstore designed for browsing,
+          searching, and purchasing books with intuitive navigation
+          and a seamless checkout experience.
+        </p>
+
+        <a href="YOUR-PROJECT-LINK"
+           class="project-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          View Project ↗
+        </a>
       </article>
-      <article class="card pcard reveal" data-cat="ui">
-        <div class="pimg" data-label="Trading Journal App"><img src="images/Tradingjournal.jpg" alt="Trading Journal App" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="poverlay"><a href="#contact" class="obtn">Ask about project ↗</a></div>
-        <div class="pinfo">
-          <div class="ptags"><span class="ptag">UI/UX</span><span class="ptag">Mobile</span></div>
-          <h3>Trading Journal App</h3>
-          <p>A productivity-focused web application that helps traders track, analyze, and improve their trades. Features include trade logging, performance analytics, and a clean dashboard for better decision-making.</p>
+
+      <!-- PROJECT 02 -->
+      <article class="card project-card reveal">
+        <span class="project-number">02</span>
+
+        <h3>Trading Journal App</h3>
+
+        <div class="project-tech">
+          <span>React</span>
+          <span>Node.js</span>
+          <span>Express.js</span>
+          <span>PostgreSQL</span>
         </div>
+
+        <p>
+          A full-stack trading journal application designed to help
+          traders record trades, analyze performance, and improve
+          their trading decisions through detailed analytics.
+        </p>
+
+        <a href="YOUR-PROJECT-LINK"
+           class="project-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          View Project ↗
+        </a>
       </article>
-      <article class="card pcard reveal" data-cat="landing">
-        <div class="pimg" data-label="Accounts Book"><img src="project3.jpg" alt="Accounts Book" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="poverlay"><a href="#contact" class="obtn">Ask about project ↗</a></div>
-        <div class="pinfo">
-          <div class="ptags"><span class="ptag">SaaS Design</span><span class="ptag">Data Management</span></div>
-          <h3>Kite Accounts Book</h3>
-          <p>A business-oriented accounting dashboard designed for managing financial records, invoices, and transactions. Built with a structured UI to simplify complex financial data into an easy-to-use interface.</p>
+
+      <!-- PROJECT 03 -->
+      <article class="card project-card reveal">
+        <span class="project-number">03</span>
+
+        <h3>Kite Accounts Book</h3>
+
+        <div class="project-tech">
+          <span>UI/UX Design</span>
+          <span>Dashboard Design</span>
         </div>
+
+        <p>
+          A business accounting dashboard designed to manage
+          financial records, invoices, and transactions through
+          a structured and user-friendly interface.
+        </p>
+
+        <a href="YOUR-PROJECT-LINK"
+           class="project-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          View Project ↗
+        </a>
       </article>
-      <article class="card pcard reveal" data-cat="web">
-        <div class="pimg" data-label="Zara Boutique Store"><img src="project4.jpg" alt="Zara Boutique Store" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="poverlay"><a href="#contact" class="obtn">Ask about project ↗</a></div>
-        <div class="pinfo">
-          <div class="ptags"><span class="ptag">E-Commerce</span><span class="ptag">WordPress</span></div>
-          <h3>Zara Boutique Store</h3>
-          <p>Premium e-commerce experience for a luxury fashion brand — editorial aesthetic meets seamless UX.</p>
+
+      <!-- PROJECT 04 -->
+      <article class="card project-card reveal">
+        <span class="project-number">04</span>
+
+        <h3>Zara Boutique Store</h3>
+
+        <div class="project-tech">
+          <span>WordPress</span>
+          <span>E-Commerce</span>
         </div>
+
+        <p>
+          A premium e-commerce website designed for a fashion
+          boutique, combining modern aesthetics with an intuitive
+          product browsing and shopping experience.
+        </p>
+
+        <a href="YOUR-PROJECT-LINK"
+           class="project-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          View Project ↗
+        </a>
       </article>
-      <article class="card pcard reveal" data-cat="ui">
-        <div class="pimg" data-label="Earthify Gifting"><img src="project5.jpg" alt="Earthify Gifting" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="poverlay"><a href="#contact" class="obtn">Ask about project ↗</a></div>
-        <div class="pinfo">
-          <div class="ptags"><span class="ptag">Responsive Website</span><span class="ptag">Product Design</span></div>
-          <h3>Earthify Gifting</h3>
-          <p>An eco-friendly gifting website promoting sustainable and thoughtful products. Features a clean, nature-inspired design with intuitive navigation and product discovery experience.</p>
+
+      <!-- PROJECT 05 -->
+      <article class="card project-card reveal">
+        <span class="project-number">05</span>
+
+        <h3>Raha Retreats</h3>
+
+        <div class="project-tech">
+          <span>Web Design</span>
+          <span>UI/UX Design</span>
         </div>
+
+        <p>
+          A premium, responsive wellness tourism website developed for Raha Retreats, an initiative by Skybound Travels, Dubai. Designed to showcase authentic Ayurvedic retreats in Kerala through elegant visuals, intuitive navigation, detailed retreat packages, and seamless WhatsApp enquiry integration..
+        </p>
+
+        <a href="YOUR-PROJECT-LINK"
+           class="project-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          View Project ↗
+        </a>
       </article>
-      <article class="card pcard reveal" data-cat="landing">
-        <div class="pimg" data-label="TFC"><img src="images/Proj_tfc.png" alt="TFC" loading="lazy" onerror="this.style.display='none'"></div>
-        <div class="poverlay"><a href="#contact" class="obtn">Ask about project ↗</a></div>
-        <div class="pinfo">
-          <div class="ptags"><span class="ptag">TFC</span><span class="ptag">Landing Page</span></div>
-          <h3>TFC Fried Chicken</h3>
-          <p>A modern and responsive website design for TFC Fried Chicken, focused on showcasing menu items, offers, and a seamless user experience with bold visuals and intuitive navigation.</p>
+
+      <!-- PROJECT 06 -->
+      <article class="card project-card reveal">
+        <span class="project-number">06</span>
+
+        <h3>TFC Fried Chicken</h3>
+
+        <div class="project-tech">
+          <span>Web Design</span>
+          <span>Landing Page</span>
         </div>
+
+        <p>
+          A modern restaurant website focused on showcasing
+          menu items, special offers, and brand identity through
+          bold visuals and responsive design.
+        </p>
+
+        <a href="YOUR-PROJECT-LINK"
+           class="project-btn"
+           target="_blank"
+           rel="noopener noreferrer">
+          View Project ↗
+        </a>
       </article>
+
     </div>
   </div>
 </section>
@@ -667,23 +882,6 @@ const skObs=new IntersectionObserver(es=>es.forEach(e=>{
 }),{threshold:.25});
 skObs.observe($('#skills'));
 
-// PROJECT FILTER
-$$('.ftab').forEach(t=>t.addEventListener('click',()=>{
-  $$('.ftab').forEach(x=>x.classList.remove('active'));t.classList.add('active');
-  const f=t.dataset.f;
-  $$('.pcard').forEach(c=>c.classList.toggle('hide',!(f==='all'||c.dataset.cat===f)));
-}));
-
-// THEME TOGGLE (remembered)
-const root=document.documentElement,mt=$('#mt');
-const syncIcon=()=>mt.textContent=root.getAttribute('data-theme')==='light'?'🌙':'☀️';
-syncIcon();
-mt.addEventListener('click',()=>{
-  const next=root.getAttribute('data-theme')==='light'?'dark':'light';
-  root.setAttribute('data-theme',next);
-  try{localStorage.setItem('theme',next)}catch(e){}
-  syncIcon();
-});
 
 // CONTACT FORM -> opens the visitor's email app with the message pre-filled
 $('#cform').addEventListener('submit',e=>{
